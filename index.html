@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Москва vs Сеул — результаты исследования</title>
+  <meta name="description" content="Сравнение Москвы и Сеула: бюджет, образование, климат, психическое здоровье и безопасность." />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Стартовый экран -->
+  <section id="start" class="start-screen" aria-labelledby="startTitle">
+    <div class="start-card">
+      <h1 id="startTitle" class="start-title">Москва vs Сеул</h1>
+      <p class="start-subtitle">
+        Результаты исследования по ключевым темам: бюджет, образование, климат, психическое здоровье, безопасность.
+      </p>
+
+      <button id="startBtn" class="btn btn-primary" type="button">
+        Начать исследование
+      </button>
+    </div>
+  </section>
+
+  <!-- Основной контент (скрыт до клика) -->
+  <div id="app" class="app" hidden>
+    <header class="header">
+      <div class="container header__inner">
+        <div>
+          <h2 class="title">Результаты сравнения</h2>
+        </div>
+
+        <div class="header__actions">
+          <button id="collapseAll" class="btn btn-ghost" type="button">Свернуть всё</button>
+          <button id="expandAll" class="btn btn-ghost" type="button">Раскрыть всё</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Слайдеры фото -->
+      <section class="hero-photos">
+        <!-- Москва -->
+        <section class="slider card" data-slider="moscow" aria-label="Фотографии Москвы">
+          <div class="slider__top">
+            <h3 class="slider__title">Москва</h3>
+            <div class="slider__controls">
+              <button class="slider__btn" type="button" data-prev aria-label="Предыдущее фото">←</button>
+              <button class="slider__btn" type="button" data-next aria-label="Следующее фото">→</button>
+            </div>
+          </div>
+
+          <div class="slider__frame">
+            <img class="slider__img" data-img alt="Москва" loading="lazy" />
+          </div>
+
+          <div class="slider__dots" data-dots aria-label="Индикаторы слайдов"></div>
+        </section>
+
+        <!-- Сеул -->
+        <section class="slider card" data-slider="seoul" aria-label="Фотографии Сеула">
+          <div class="slider__top">
+            <h3 class="slider__title">Сеул</h3>
+            <div class="slider__controls">
+              <button class="slider__btn" type="button" data-prev aria-label="Предыдущее фото">←</button>
+              <button class="slider__btn" type="button" data-next aria-label="Следующее фото">→</button>
+            </div>
+          </div>
+
+          <div class="slider__frame">
+            <img class="slider__img" data-img alt="Сеул" loading="lazy" />
+          </div>
+
+          <div class="slider__dots" data-dots aria-label="Индикаторы слайдов"></div>
+        </section>
+      </section>
+
+      <!-- Аккордеон -->
+      <section class="accordion" aria-label="Темы исследования">
+
+        <!-- Бюджет -->
+        <article class="acc-item" data-acc>
+          <button class="acc-trigger" type="button" data-acc-trigger aria-expanded="false">
+            <span class="acc-title">Бюджет и стоимость жизни</span>
+            <span class="acc-icon" aria-hidden="true">+</span>
+          </button>
+
+          <div class="acc-panel" data-acc-panel hidden>
+            <div class="two-col">
+              <section class="card">
+                <h3 class="city-title">Москва</h3>
+                <ul class="list">
+                  <li>Прожиточный минимум (на 01.01.2026): ~18 939 ₽/мес</li>
+                  <li>МРОТ: ~27 093 ₽/мес</li>
+                </ul>
+              </section>
+
+              <section class="card">
+                <h3 class="city-title">Сеул</h3>
+                <ul class="list">
+                  <li>Жизненный бюджет: ~$1 383/мес (~123 000 ₽)</li>
+                  <li>Аренда: ~$635/мес</li>
+                  <li>Средняя зарплата после налогов: ~$1 954/мес</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <!-- Образование -->
+        <article class="acc-item" data-acc>
+          <button class="acc-trigger" type="button" data-acc-trigger aria-expanded="false">
+            <span class="acc-title">Уровень образования</span>
+            <span class="acc-icon" aria-hidden="true">+</span>
+          </button>
+
+          <div class="acc-panel" data-acc-panel hidden>
+            <div class="two-col">
+              <section class="card">
+                <h3 class="city-title">Москва</h3>
+                <ul class="list">
+                  <li>Доля людей с высшим образованием: ~60% (оценочно, 2025)</li>
+                  <li>МГУ — 107 место (THE 2025), далее МФТИ и Бауманка</li>
+                  <li>Платное обучение: ~450–500 тыс ₽/год (среднее, 2025)</li>
+                </ul>
+              </section>
+
+              <section class="card">
+                <h3 class="city-title">Сеул</h3>
+                <ul class="list">
+                  <li>~70–71% взрослых 25–34 лет имеют высшее образование (ОЭСР)</li>
+                  <li>SNU — 62 место (THE), KAIST — 82</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <!-- Климат -->
+        <article class="acc-item" data-acc>
+          <button class="acc-trigger" type="button" data-acc-trigger aria-expanded="false">
+            <span class="acc-title">Климат</span>
+            <span class="acc-icon" aria-hidden="true">+</span>
+          </button>
+
+          <div class="acc-panel" data-acc-panel hidden>
+            <div class="two-col">
+              <section class="card">
+                <h3 class="city-title">Москва</h3>
+                <ul class="list">
+                  <li>Континентальный климат</li>
+                  <li>Зима: −10…−6°C</li>
+                  <li>Лето: +20…+25°C</li>
+                </ul>
+              </section>
+
+              <section class="card">
+                <h3 class="city-title">Сеул</h3>
+                <ul class="list">
+                  <li>Умеренно-влажный климат, муссон июнь–август</li>
+                  <li>Зима: −6…4°C (обычно не ниже −10°C)</li>
+                  <li>Лето: 19…30°C (обычно не выше 33°C)</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <!-- Психическое здоровье -->
+        <article class="acc-item" data-acc>
+          <button class="acc-trigger" type="button" data-acc-trigger aria-expanded="false">
+            <span class="acc-title">Психическое здоровье</span>
+            <span class="acc-icon" aria-hidden="true">+</span>
+          </button>
+
+          <div class="acc-panel" data-acc-panel hidden>
+            <div class="two-col">
+              <section class="card">
+                <h3 class="city-title">Москва</h3>
+                <ul class="list">
+                  <li>Индекс тревожности (2025): ~425,56 (−20% к 2024)</li>
+                  <li>Развито сопровождение в школах</li>
+                  <li>Открытых данных по расстройствам мало</li>
+                </ul>
+              </section>
+
+              <section class="card">
+                <h3 class="city-title">Сеул</h3>
+                <ul class="list">
+                  <li>~25% жителей сталкивались с ментальными заболеваниями в течение жизни</li>
+                  <li>Тревожность: 23,1% (2024)</li>
+                  <li>Показатели суицидов — одни из самых высоких</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <!-- Безопасность -->
+        <article class="acc-item" data-acc>
+          <button class="acc-trigger" type="button" data-acc-trigger aria-expanded="false">
+            <span class="acc-title">Безопасность</span>
+            <span class="acc-icon" aria-hidden="true">+</span>
+          </button>
+
+          <div class="acc-panel" data-acc-panel hidden>
+            <div class="two-col">
+              <section class="card">
+                <h3 class="city-title">Москва</h3>
+                <ul class="list">
+                  <li>Уровень преступности: “умеренный”, тенденция к росту</li>
+                  <li>За 10 месяцев 2025: 102 056 преступлений (Москва 24)</li>
+                  <li>Насильственные преступления выше, чем в Южной Корее</li>
+                </ul>
+              </section>
+
+              <section class="card">
+                <h3 class="city-title">Сеул</h3>
+                <ul class="list">
+                  <li>Оценивается безопаснее (в т.ч. Numbeo)</li>
+                  <li>Индекс преступности (2025): 24,9</li>
+                  <li>Убийства: ~1–1,1 на 100 000 (ОЭСР)</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <footer class="footer">
+        <p class="footer__text">Сайт создан по материалам исследования (Москва vs Сеул).</p>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </div>
+</body>
+</html>
